@@ -12,6 +12,7 @@ import {Balances} from "./components/balances/balances.js";
 import {BalancesCreate} from "./components/balances/balances-create.js";
 import {BalancesEdit} from "./components/balances/balances-edit.js";
 import {Logout} from "./components/logout.js";
+import {CheckOfSession} from "./utils/check-of-session.js";
 
 export class Router {
     constructor() {
@@ -210,40 +211,62 @@ export class Router {
         const urlRoute = window.location.hash || '#/';
         const newRoute = this.routes.find(item => item.route === urlRoute);
 
-        if (newRoute) {
-            this.applyRouteStyles(newRoute.styles || []);
-
-            if (newRoute.title) {
-                this.titlePageElement.innerText = newRoute.title + ' | Lumincoin Finance';
-            }
-            if (newRoute.filePathTemplate) {
-                const contentElement = document.getElementById('content');
-
-                if (newRoute.useLayout) {
-                    // Загружаем layout (сайдбар) в #content
-                    contentElement.innerHTML =
-                        await fetch(newRoute.useLayout)
-                            .then(response => response.text());
-                    //  Внутрь layout кладём страницу
-                    const layoutContent = document.getElementById('content-layout');
-                    if (layoutContent) {
-                        layoutContent.innerHTML = await
-                            fetch(newRoute.filePathTemplate)
-                                .then(response => response.text());
-                    }
-                } else {
-                    // Без layout — просто вставляем страницу в #content
-                    contentElement.innerHTML = await fetch(newRoute.filePathTemplate)
-                        .then(response => response.text());
-                }
-
-            }
-            if (newRoute.load && typeof newRoute.load === 'function') {
-                newRoute.load();
-            }
-        } else {
+        if (!newRoute) {
             window.location.hash = '#/404';
             console.log('No route found');
+            return;
+        }
+
+        // Страницы без layout (login / sign-up / 404 / logout) — пропускаем проверку
+        const isPublic = !newRoute.useLayout ||
+            newRoute.route === '#/login' ||
+            newRoute.route === '#/sign-up' ||
+            newRoute.route === '#/logout' ||
+            newRoute.route === '#/404';
+
+        if (!isPublic) {
+            const isAuthenticated = await CheckOfSession.check(true);
+            if (!isAuthenticated) {
+                return; // CheckOfSession уже сделал редирект на #/login
+            }
+        }
+
+        if (newRoute.route === '#/login' || newRoute.route === '#/sign-up') {
+            const alreadyAuth = await CheckOfSession.check(false);
+            if (alreadyAuth) {
+                window.location.hash = '#/';
+                return;
+            }
+        }
+
+        this.applyRouteStyles(newRoute.styles || []);
+
+        if (newRoute.title) {
+            this.titlePageElement.innerText = newRoute.title + ' | Lumincoin Finance';
+        }
+        if (newRoute.filePathTemplate) {
+            const contentElement = document.getElementById('content');
+
+            if (newRoute.useLayout) {
+                // Загружаем layout (сайдбар) в #content
+                contentElement.innerHTML =
+                    await fetch(newRoute.useLayout)
+                        .then(response => response.text());
+                //  Внутрь layout кладём страницу
+                const layoutContent = document.getElementById('content-layout');
+                if (layoutContent) {
+                    layoutContent.innerHTML = await
+                        fetch(newRoute.filePathTemplate)
+                            .then(response => response.text());
+                }
+            } else {
+                // Без layout — просто вставляем страницу в #content
+                contentElement.innerHTML = await fetch(newRoute.filePathTemplate)
+                    .then(response => response.text());
+            }
+        }
+        if (newRoute.load && typeof newRoute.load === 'function') {
+            newRoute.load();
         }
     }
 }

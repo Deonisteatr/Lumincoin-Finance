@@ -8,9 +8,9 @@ import {IncomesEdit} from "./components/incomes/incomes-edit.js";
 import {Expenses} from "./components/expenses/expenses.js";
 import {ExpensesCreate} from "./components/expenses/expenses-create.js";
 import {ExpensesEdit} from "./components/expenses/expenses-edit.js";
-import {Balances} from "./components/balances/balances.js";
-import {BalancesCreate} from "./components/balances/balances-create.js";
-import {BalancesEdit} from "./components/balances/balances-edit.js";
+import {Operations} from "./components/operations/operations.js";
+import {OperationsCreate} from "./components/operations/operations-create.js";
+import {OperationsEdit} from "./components/operations/operations-edit.js";
 import {Logout} from "./components/logout.js";
 import {CheckOfSession} from "./utils/check-of-session.js";
 
@@ -128,33 +128,33 @@ export class Router {
                 },
             },
             {
-                route: '#/balances',
+                route: '#/operations',
                 title: 'Доходы и расходы',
-                filePathTemplate: '/templates/pages/balances/balances.html',
+                filePathTemplate: '/templates/pages/operations/operations.html',
                 useLayout: '/templates/sidebar.html',
                 load: () => {
                     new Sidebar();
-                    new Balances();
+                    new Operations();
                 },
             },
             {
-                route: '#/balances/create',
+                route: '#/operations/create',
                 title: 'Создание дохода/расхода',
-                filePathTemplate: '/templates/pages/balances/create.html',
+                filePathTemplate: '/templates/pages/operations/create.html',
                 useLayout: '/templates/sidebar.html',
                 load: () => {
                     new Sidebar();
-                    new BalancesCreate();
+                    new OperationsCreate();
                 },
             },
             {
-                route: '#/balances/edit',
+                route: '#/operations/edit',
                 title: 'Редактирование дохода/расхода',
-                filePathTemplate: '/templates/pages/balances/edit.html',
+                filePathTemplate: '/templates/pages/operations/edit.html',
                 useLayout: '/templates/sidebar.html',
                 load: () => {
                     new Sidebar();
-                    new BalancesEdit();
+                    new OperationsEdit();
                 },
             },
             {
@@ -208,7 +208,8 @@ export class Router {
     }
 
     async activateRoute() {
-        const urlRoute = window.location.hash || '#/';
+        const fullHash = window.location.hash || '#/';
+        const urlRoute = fullHash.split('?')[0];
         const newRoute = this.routes.find(item => item.route === urlRoute);
 
         if (!newRoute) {

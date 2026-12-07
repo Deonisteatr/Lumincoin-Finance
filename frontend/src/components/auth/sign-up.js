@@ -90,7 +90,7 @@ export class SignUp {
         }
 
         // 1. Регистрация
-        const signUpResult = await HttpUtils.request('/signup', 'POST', {
+        const signUpResult = await HttpUtils.request('/signup', 'POST', false,{
             name: this.nameElement.value.trim(),
             lastName: this.lastNameElement.value.trim(),
             email: this.emailElement.value.trim(),
@@ -106,7 +106,7 @@ export class SignUp {
         }
 
         // 2. Сразу логинимся и получаем токены
-        const loginResult = await HttpUtils.request('/login', 'POST', {
+        const loginResult = await HttpUtils.request('/login', 'POST', false,{
             email: this.emailElement.value.trim(),
             password: this.passwordElement.value,
             rememberMe: false,

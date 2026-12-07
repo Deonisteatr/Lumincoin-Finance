@@ -49,10 +49,10 @@ export class AuthUtils {
                 body: JSON.stringify({refreshToken: refreshToken}),
             });
             if (response && response.status === 200) {
-                const tokens = await response.json();
-                if (tokens && !tokens.error) {
-                    this.setAuthInfo(tokens.accessToken, tokens.refreshToken)
-                    // || this.setAuthInfo(tokens.tokens?.accessToken, tokens.tokens?.refreshToken);
+                const data = await response.json();
+                if (data && data.tokens && !data.error) {
+                    this.setAuthInfo(data.tokens.accessToken,
+                        data.tokens.refreshToken)
                     result = true;
                 }
             }

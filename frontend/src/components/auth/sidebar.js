@@ -1,3 +1,5 @@
+
+import {HttpUtils} from "../../utils/http-utils.js";
 import {Logout} from "../logout.js";
 import {AuthUtils} from "../../utils/auth-utils.js";
 
@@ -5,12 +7,15 @@ export class Sidebar {
     constructor() {
 
         const userInfo = JSON.parse(AuthUtils.getAuthInfo(AuthUtils.userInfoTokenKey) || '{}');
-        document.getElementById('user-name').innerText =
-            `${userInfo.name || ''} ${userInfo.lastName || ''}`.trim();
+        const nameEl = document.getElementById('user-name')
+        if (nameEl) {
+        nameEl.innerText = `${userInfo.name || ''} ${userInfo.lastName || ''}`.trim();
+        }
 
         this.initCategoriesToggle();
         this.initMobilSidebar();
-        this.setActiveSidebarLink()
+        this.setActiveSidebarLink();
+        this.loadBalance().then();
 
         this.logOutProcessElement = document.getElementById('log-out-process');
         this.closeLogOutElement = document.getElementById('close-log-out');
@@ -40,6 +45,24 @@ export class Sidebar {
         })
     }
 
+    async loadBalance() {
+        try {
+            const result = await HttpUtils.request('/balance');
+            console.log('balance result', result);
+            if (result.error || !result.response) {
+                console.warn('Balance request failed', result);
+                return;
+            }
+
+            const balance = result.response.balance ?? result.response;
+            const balanceEl = document.getElementById('balance');
+            if (balanceEl) {
+                balanceEl.textContent = Number(balance).toLocaleString('ru-RU') + '$';
+            }
+        } catch (e) {
+            console.error('loadBalance error', e);
+        }
+    }
     // Переключатель категорий
     initCategoriesToggle() {
         const categoriesLink = document.querySelector('.categories-link');

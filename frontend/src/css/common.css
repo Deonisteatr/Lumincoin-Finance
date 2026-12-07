@@ -290,10 +290,14 @@ body {
 
 .page-item--add a {
     color: var(--collor-border);
+    text-decoration: none;
 }
 
 .page-item--add:hover {
     border-color: var(--btn-primary);
+}
+
+.page-item--add:hover a {
     color: var(--btn-primary);
 }
 

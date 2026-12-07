@@ -1,7 +1,8 @@
 import config from "../../config/config.js";
+import {AuthUtils} from "./auth-utils.js";
 
 export class HttpUtils {
-    static async request(url, method = 'GET', body = null) {
+    static async request(url, method = 'GET', useAuth = true, body = null) {
         const result = {
             error: false,
             response: null,
@@ -14,6 +15,15 @@ export class HttpUtils {
                 'Accept': 'application/json',
             },
         };
+
+        let token = null;
+        if (useAuth) {
+            token = AuthUtils.getAuthInfo(AuthUtils.accessTokenKey);
+            if (token) {
+            params.headers['x-auth-token'] = token;
+            }
+        }
+
         if (body) {
             params.body = JSON.stringify(body);
         }
@@ -29,6 +39,21 @@ export class HttpUtils {
 
         if (response.status < 200 || response.status >= 300) {
             result.error = true;
+            if (useAuth && response.status >= 401) {
+            // 1 - токена нет
+                if (!token) {
+                    location.hash = '/login';
+                } else {
+                    //2 - токен устарел/не валидный (надо обновить)
+                    const updateTokenResult = await AuthUtils.updateRefreshToken();
+                    if (updateTokenResult) {
+                        // повторяем запрос с новым токеном:
+                        return this.request(url, method, useAuth, body);
+                    } else {
+                        location.hash = '/login';
+                    }
+                }
+            }
         }
 
         return result;

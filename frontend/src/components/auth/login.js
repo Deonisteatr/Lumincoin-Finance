@@ -54,7 +54,7 @@ export class Login {
             return;
         }
 
-        const result = await HttpUtils.request('/login', 'POST', {
+        const result = await HttpUtils.request('/login', 'POST', false,{
             email: this.emailElement.value,
             password: this.passwordElement.value,
             rememberMe: this.rememberMeElement.checked,

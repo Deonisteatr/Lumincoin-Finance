@@ -6,16 +6,15 @@
     <!-- Control Sidebar -->
     <aside class="app-sidebar">
         <!-- Control sidebar content goes here -->
-        <article class="d-flex flex-column min-vh-100 flex-shrink-0 p-3 border-right"
-                 style="width: 280px;">
-            <a href="/"
+        <article class="d-flex flex-column h-100 min-vh-100 flex-shrink-0 pt-3 border-right">
+            <a href="#/dashboard"
                class="logo d-flex align-items-center justify-content-center pb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
                 <img src="../image/Logo%20.png" alt="Logo" class="brand-image" style="opacity: .8">
             </a>
             <hr>
-            <ul class="nav nav-pills flex-column min-vh-100 mb-auto" data-widget="treeview" role="menu">
+            <ul class="nav nav-pills flex-column flex-grow-1 mb-0" data-widget="treeview" role="menu">
                 <li class="nav-item">
-                    <a href="#/" class="nav-link d-flex align-items-center active" aria-current="page">
+                    <a href="#/dashboard" class="nav-link d-flex align-items-center active" aria-current="page">
                         <svg class="my-2" width="15" height="14" viewBox="0 0 15 14" fill="none"
                              xmlns="http://www.w3.org/2000/svg">
                             <path d="M1.5 12.2929V5.79289H2.5V12.2929C2.5 12.569 2.72386 12.7929 3 12.7929H12C12.2761 12.7929 12.5 12.569 12.5 12.2929V5.79289H13.5V12.2929C13.5 13.1213 12.8284 13.7929 12 13.7929H3C2.17157 13.7929 1.5 13.1213 1.5 12.2929Z"
@@ -31,7 +30,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#/balances" class="nav-link link-dark d-flex align-items-center">
+                    <a href="#/operations" class="nav-link link-dark d-flex align-items-center">
                         <svg class="my-2"
                              width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M11 15C13.2091 15 15 13.2091 15 11C15 8.79086 13.2091 7 11 7C8.79086 7 7 8.79086 7 11C7 13.2091 8.79086 15 11 15ZM16 11C16 13.7614 13.7614 16 11 16C8.23858 16 6 13.7614 6 11C6 8.23858 8.23858 6 11 6C13.7614 6 16 8.23858 16 11Z"
@@ -49,8 +48,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="#" class="nav-link categories-link d-flex justify-content-between py-3 active">
-                        <p class="my-auto">
+                    <a href="javascript:void(0)"
+                       class="nav-link categories-link d-flex justify-content-between py-3 active">
+                        <p class="my-auto pl-4">
                             Категории
                         </p>
                         <i class="fa fa-chevron-right my-auto"></i>
@@ -69,14 +69,25 @@
                     </ul>
                 </li>
             </ul>
-            <h6 class="balance-title pb-0 px-4">Баланс: <span class="">500$</span></h6>
+            <h6 class="balance-title mt-auto pb-0 px-4">Баланс: <span id="balance">0$</span></h6>
 
-            <section class=" pt-4 pb-5 px-4  border-top">
-                <article class="d-flex min-vw-100 align-items-center text-decoration-none">
+            <section id="log-out-system" class="log-out-system pt-4 pb-5 px-3  border-top flex-shrink-0">
+                <article id="log-out-process" class="log-out-process px-5">
+                    <section class="d-flex justify-content-between align-items-center">
+                        <button id="close-log-out" class="btn-close bg-white">
+                            <i class="fa fa-times"></i>
+                        </button>
+                        <button id="exit-system" class="btn-exit bg-white">
+                            <i class="fa fa-sign-out-alt"></i>
+                        </button>
+                    </section>
+                    <p class="warning my-5 text-center">Вы выходите из системы</p>
+                </article>
+                <article class="d-flex align-items-center text-decoration-none">
                     <picture class="avatar-wrapper d-flex align-items-center justify-content-center rounded-circle">
                         <i class="far fa-user"></i>
                     </picture>
-                    <span class="ml-3 user-name">Roman Chernov</span>
+                    <span id="user-name" class="ml-3 user-name">Roman Chernov</span>
                 </article>
             </section>
         </article>

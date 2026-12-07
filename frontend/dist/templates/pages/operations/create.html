@@ -1,0 +1,56 @@
+<section class="operations-create page-wrapper">
+    <h1 class="page-title mb-4 pb-3">Создание дохода/расхода</h1>
+    <form id="create-form" class="create-form d-flex flex-column">
+        <select id="type" class="form-field" name="type" required>
+            <option value="" disabled selected>Тип...</option>
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+        </select>
+        <p id="type-error" class="text-danger small mb-2 d-none">Выберите тип</p>
+
+        <!-- Категория -->
+        <select id="category" class="form-field" name="category">
+            <option value="" disabled selected>Категория...</option>
+        </select>
+        <p id="category-error" class="text-danger small mb-2 d-none">Выберите категорию</p>
+
+        <!-- Сумма -->
+        <input type="number"
+               id="amount"
+               class="form-field"
+               name="amount"
+               placeholder="Сумма в $..."
+               min="0.01"
+               step="0.01">
+        <p id="amount-error" class="text-danger small mb-2 d-none">
+            Укажите сумму больше 0
+        </p>
+
+        <!-- Дата -->
+        <input type="text"
+               id="date"
+               class="form-field"
+               name="date"
+               placeholder="Дата..."
+               onfocus="this.type='date'"
+               onblur="if(!this.value) this.type='text'">
+        <p id="date-error" class="text-danger small mb-2 d-none">
+            Укажите дату
+        </p>
+
+        <!-- Комментарий -->
+        <textarea id="comment"
+                  class="form-field form-field--textarea"
+                  name="comment"
+                  placeholder="Комментарий..."
+                  rows="1"></textarea>
+        <p id="comment-error" class="text-danger small mb-2 d-none">
+            Введите комментарий
+        </p>
+
+        <article class="page-item-actions pt-2">
+            <button type="submit" class="btn btn-success btn-sm">Создать</button>
+            <a href="#/operations" class="btn btn-danger btn-sm">Отмена</a>
+        </article>
+    </form>
+</section>

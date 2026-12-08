@@ -178,6 +178,8 @@
     .categories-grid {
         grid-template-columns: 1fr;
     }
+
+
 }
 
 @media (max-width: 480px) {
@@ -192,6 +194,7 @@
 
     .page-title {
         font-size: 28px;
+        margin-top: 30px;
     }
 
     .chart-block {

@@ -27,8 +27,21 @@
     --font-medium: 'Roboto-Medium';
     --font-regular: 'Roboto-Regular';
 }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
 body {
     font-family: var(--font-medium), sans-serif;
+}
+
+#content:has(.login-box) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
 }
 
 .card-body {
@@ -74,6 +87,7 @@ body {
 
 .app-sidebar .d-flex.flex-column {
     width: 280px;
+    padding: 0 20px;
 }
 
 .app-sidebar .nav.flex-column {

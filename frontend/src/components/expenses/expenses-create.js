@@ -28,7 +28,7 @@ export class ExpensesCreate {
         );
 
         if (result.error || (result.response && result.response.error)) {
-            const message = result.response?.message || 'Не удалось создать категорию расхода';
+            const message = result.response.message || 'Не удалось создать категорию расхода';
             return alert('message');
         }
         location.hash = '#/expenses';

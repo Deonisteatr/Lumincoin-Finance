@@ -98,9 +98,9 @@ export class SignUp {
             passwordRepeat: this.passwordRepeatElement.value,
         });
 
-        if (signUpResult.error || !signUpResult.response?.user?.id ||
-            !signUpResult.response?.user?.email || !signUpResult.response?.user?.name
-            || !signUpResult.response?.user?.lastName) {
+        if (signUpResult.error || !signUpResult.response.user.id ||
+            !signUpResult.response.user.email || !signUpResult.response.user.name
+            || !signUpResult.response.user.lastName) {
             this.commonErrorElement.classList.add('d-block');
             return;
         }
@@ -113,8 +113,8 @@ export class SignUp {
         });
 
         if (loginResult.error ||
-            !loginResult.response.tokens?.accessToken ||
-            !loginResult.response.tokens?.refreshToken) {
+            !loginResult.response.tokens.accessToken ||
+            !loginResult.response.tokens.refreshToken) {
             // регистрация прошла, но войти не удалось - перекидываем на страницу логина
             location.hash = '#/login';
             return;

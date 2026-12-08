@@ -16,6 +16,10 @@ export class Sidebar {
         this.initMobilSidebar();
         this.setActiveSidebarLink();
         this.loadBalance().then();
+        // Слушатель на обновление баланса
+        window.addEventListener('balance-update', () => {
+            this.loadBalance();
+        });
 
         this.logOutProcessElement = document.getElementById('log-out-process');
         this.closeLogOutElement = document.getElementById('close-log-out');
@@ -23,7 +27,7 @@ export class Sidebar {
         this.logOutSystemElement = document.getElementById('log-out-system');
 
         // открытие — клик по блоку пользователя
-        this.logOutSystemElement?.addEventListener('click', (e) => {
+        this.logOutSystemElement.addEventListener('click', (e) => {
             if (e.target.closest('#log-out-process')) {
                 return;
             }
@@ -31,14 +35,14 @@ export class Sidebar {
         });
 
         // закрытие крестиком
-        this.closeLogOutElement?.addEventListener('click', (e) => {
+        this.closeLogOutElement.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             this.hideLogOut();
         });
 
         // выход из системы
-        this.exitSystemElement?.addEventListener('click', (e) => {
+        this.exitSystemElement.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             this.performLogout().then();

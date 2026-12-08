@@ -36,7 +36,7 @@ export class Dashboard {
         });
 
         //  Фильтруем при смене дат в режиме "Интервал"
-        this.dateFromElement?.addEventListener('change', () => {
+        this.dateFromElement.addEventListener('change', () => {
             if (this.curentPeriod === 'interval') {
                 this.getOperations().then();
             }
@@ -52,8 +52,8 @@ export class Dashboard {
         let url = '/operations';
 
         if (this.curentPeriod === 'interval') {
-            const dateFrom = this.dateFromElement?.value;
-            const dateTo = this.dateToElement?.value;
+            const dateFrom = this.dateFromElement.value;
+            const dateTo = this.dateToElement.value;
 
             if (!dateFrom || !dateTo) return;
 

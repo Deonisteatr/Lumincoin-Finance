@@ -28,8 +28,8 @@ export class IncomesCreate {
         );
 
         if (result.error || (result.response && result.response.error)) {
-            const message = result.response?.message || 'Не удалось создать категорию';
-            return alert('message');
+            const message = result.response.message || 'Не удалось создать категорию';
+            return alert(message);
         }
         location.hash = '#/incomes';
     }

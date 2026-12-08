@@ -73,7 +73,7 @@ export class OperationsCreate {
     }
 
     showError(field) {
-        this.errorElement[field]?.classList.remove('d-none');
+        this.errorElement[field].classList.remove('d-none');
         const el = this[field + (field === 'type' || field === 'category' ?
         'Select' : 'Input')];
 
@@ -88,7 +88,7 @@ export class OperationsCreate {
     }
 
     clearError(field) {
-        this.errorElement[field]?.classList.add('d-none');
+        this.errorElement[field].classList.add('d-none');
         const map = {
             type: this.typeSelect,
             category: this.categorySelect,
@@ -96,7 +96,7 @@ export class OperationsCreate {
             date: this.dateInput,
             comment: this.commentInput,
         };
-        map[field]?.classList.remove('is-invalid');
+        map[field].classList.remove('is-invalid');
     }
 
     clearAllErrors() {
@@ -148,9 +148,10 @@ export class OperationsCreate {
         );
 
         if (result.error || (result.response && result.response.error)) {
-            const msg = result.response?.message || 'Не удалось создать операцию';
+            const msg = result.response.message || 'Не удалось создать операцию';
             return alert(msg);
         }
+        window.dispatchEvent(new Event('balance-update'));
         location.hash = '#/operations';
     }
 }

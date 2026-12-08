@@ -102,7 +102,7 @@ export class OperationsEdit {
     }
 
     showError(field) {
-        this.errorElement[field]?.classList.remove('d-none');
+        this.errorElement[field].classList.remove('d-none');
         const map = {
             type: this.typeSelect,
             category: this.categorySelect,
@@ -114,7 +114,7 @@ export class OperationsEdit {
     }
 
     clearError(field) {
-        this.errorElement[field]?.classList.add('d-none');
+        this.errorElement[field].classList.add('d-none');
         const map = {
             type: this.typeSelect,
             category: this.categorySelect,
@@ -122,7 +122,7 @@ export class OperationsEdit {
             date: this.dateInput,
             comment: this.commentInput,
         };
-        map[field]?.classList.remove('is-invalid');
+        map[field].classList.remove('is-invalid');
     }
 
     clearAllErrors() {
@@ -176,6 +176,7 @@ export class OperationsEdit {
             const msg = result.response?.message || 'Не удалось сохранить изменения';
             return alert(msg);
         }
+        window.dispatchEvent(new Event('balance-update'));
         location.hash = '#/operations';
     }
 }

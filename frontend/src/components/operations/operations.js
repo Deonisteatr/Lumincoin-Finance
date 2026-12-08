@@ -45,9 +45,9 @@ export class Operations {
     }
 
     initPopup() {
-        this.confirmDeleteBtn?.addEventListener('click', () =>
+        this.confirmDeleteBtn.addEventListener('click', () =>
             this.deleteOperation());
-        this.cancelDeleteBtn?.addEventListener('click', () =>
+        this.cancelDeleteBtn.addEventListener('click', () =>
             this.hidePopup());
     }
 
@@ -169,5 +169,6 @@ export class Operations {
         }
 
         await this.getOperations();
+        window.dispatchEvent(new Event('balance-update'));
     }
 }

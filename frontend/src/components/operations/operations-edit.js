@@ -173,7 +173,7 @@ export class OperationsEdit {
             }
         );
         if (result.error || (result.response && result.response.error)) {
-            const msg = result.response?.message || 'Не удалось сохранить изменения';
+            const msg = result.response.message || 'Не удалось сохранить изменения';
             return alert(msg);
         }
         window.dispatchEvent(new Event('balance-update'));

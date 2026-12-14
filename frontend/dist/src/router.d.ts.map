@@ -1,0 +1,1 @@
+{"version":3,"file":"router.d.ts","sourceRoot":"","sources":["../../src/router.ts"],"names":[],"mappings":"AAiBA,qBAAa,MAAM;IACf,OAAO,CAAC,gBAAgB,CAAqB;IAC7C,QAAQ,CAAC,oBAAoB,EAAE,WAAW,GAAG,IAAI,CAAC;IAClD,OAAO,CAAC,eAAe,CAAoB;IAC3C,OAAO,CAAC,MAAM,CAAc;;IAmK5B,OAAO,CAAC,UAAU;IAMlB,OAAO,CAAC,gBAAgB;IAKxB,OAAO,CAAC,gBAAgB;YAoBV,aAAa;CAuE9B"}

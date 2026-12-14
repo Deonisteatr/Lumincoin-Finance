@@ -1,0 +1,1 @@
+export type ErrorFieldType = 'type' | 'category' | 'amount' | 'date' | 'comment';

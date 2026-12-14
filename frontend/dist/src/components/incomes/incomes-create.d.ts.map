@@ -1,0 +1,1 @@
+{"version":3,"file":"incomes-create.d.ts","sourceRoot":"","sources":["../../../../src/components/incomes/incomes-create.ts"],"names":[],"mappings":"AAIA,qBAAa,aAAa;IAEtB,QAAQ,CAAC,iBAAiB,EAAE,gBAAgB,GAAG,IAAI,CAAQ;IAC3D,QAAQ,CAAC,YAAY,EAAE,WAAW,GAAG,IAAI,CAAQ;IACjD,OAAO,CAAC,SAAS,CAAkC;;YAUrC,cAAc;CA8B/B"}

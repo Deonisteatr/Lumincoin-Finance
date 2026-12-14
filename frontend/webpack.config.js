@@ -1,5 +1,5 @@
 import path from "node:path";
-import {fileURLToPath} from "node:url";
+import { fileURLToPath } from "node:url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import CopyPlugin from "copy-webpack-plugin";
 
@@ -7,12 +7,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default {
-    entry: "./src/app.js",
+    entry: "./src/app.ts",
     mode: "development",
+    devtool: "inline-source-map",
     output: {
         filename: "app.js",
         path: path.resolve(__dirname, "dist"),
         publicPath: "/",
+        clean: true,
     },
     devServer: {
         static: {
@@ -20,20 +22,23 @@ export default {
         },
         compress: true,
         port: 9000,
-        // historyApiFallback: true,
+        historyApiFallback: true,
     },
     module: {
         rules: [
             {
-                test: /\.scss$/i,
-                type: "css/auto",
-                use: [
-                    "stylus-loader",
-                    "css-loader",
-                    "sass-loader",
-                ],
+                test: /\.tsx?$/,
+                use: "ts-loader",
+                exclude: /node_modules/,
+            },
+            {
+                test: /\.css$/i,
+                use: ["style-loader", "css-loader"],
             },
         ],
+    },
+    resolve: {
+        extensions: [".tsx", ".ts", ".js"],
     },
     plugins: [
         new HtmlWebpackPlugin({

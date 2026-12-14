@@ -1,0 +1,1 @@
+{"version":3,"file":"expenses-response.type.d.ts","sourceRoot":"","sources":["../../../src/types/expenses-response.type.ts"],"names":[],"mappings":"AAAA,MAAM,MAAM,YAAY,GAAG;IACvB,EAAE,EAAE,MAAM,CAAC;IACX,KAAK,EAAE,MAAM,CAAC;CACjB,CAAA;AAED,MAAM,MAAM,oBAAoB,GAAG,YAAY,EAAE,CAAC"}

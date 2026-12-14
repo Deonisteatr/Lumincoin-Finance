@@ -1,0 +1,1 @@
+{"version":3,"file":"incomes-edit.d.ts","sourceRoot":"","sources":["../../../../src/components/incomes/incomes-edit.ts"],"names":[],"mappings":"AAIA,qBAAa,WAAW;IAEpB,QAAQ,CAAC,iBAAiB,EAAE,gBAAgB,GAAG,IAAI,CAAQ;IAC3D,QAAQ,CAAC,YAAY,EAAE,WAAW,GAAG,IAAI,CAAQ;IACjD,OAAO,CAAC,OAAO,CAAkC;IACjD,QAAQ,CAAC,UAAU,EAAE,MAAM,GAAG,IAAI,CAAQ;;YAsB5B,YAAY;YAaZ,cAAc;CA6B/B"}

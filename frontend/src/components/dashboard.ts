@@ -1,4 +1,4 @@
-import {Chart, PieController, ArcElement, Tooltip, Legend} from
+import {Chart, PieController, ArcElement, Tooltip, Legend, TooltipItem} from
         'chart.js';
 import {HttpUtils} from "../utils/http-utils";
 import {HttpResult} from "../types/httpResult.type";
@@ -43,17 +43,24 @@ export class Dashboard {
             });
         });
 
+        // При выборе любой даты активируем «Интервал» и обновляем, если обе даты заполнены
+        const onDateChange: ()=>void = (): void => {
+            document.querySelectorAll('.btn-period').forEach((b: Element) =>
+                b.classList.remove('active'));
+            const intervalBtn = document.querySelector('.btn-period[data-period="interval"]');
+            intervalBtn?.classList.add('active');
+
+            this.currentPeriod = 'interval';
+            const dateFrom: string | undefined =this.dateFromElement?.value;
+            const dateTo: string | undefined = this.dateToElement?.value;
+            if (dateFrom && dateTo) {
+                this.getOperations().then();
+            }
+        };
+
         //  Фильтруем при смене дат в режиме "Интервал"
-        this.dateFromElement?.addEventListener('change', (): void => {
-            if (this.currentPeriod === 'interval') {
-                this.getOperations().then();
-            }
-        });
-        this.dateToElement?.addEventListener('change', (): void => {
-            if (this.currentPeriod === 'interval') {
-                this.getOperations().then();
-            }
-        });
+        this.dateFromElement?.addEventListener('change', onDateChange);
+        this.dateToElement?.addEventListener('change', onDateChange);
     }
 
     private async getOperations(): Promise<void> {
@@ -132,7 +139,7 @@ export class Dashboard {
                 },
                 tooltip: {
                     callbacks: {
-                        label: (ctx: any): string => {
+                        label: (ctx: TooltipItem<'pie'>): string => {
                             const data = ctx.dataset.data as number[];
                             const total: number = data.reduce((a: number, b: number): number => a + b, 0);
                             const pct: number = total ? Math.round((Number(ctx.raw) / total) * 100) : 0;

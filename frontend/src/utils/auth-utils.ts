@@ -1,5 +1,6 @@
 import config from "../../config/config";
 import {UserInfoType} from "../types/user-info.type";
+import {RefreshResponseType} from "../types/refresh-response.type";
 
 export class AuthUtils {
     public static accessTokenKey: string = 'accessToken';
@@ -68,7 +69,7 @@ export class AuthUtils {
                 body: JSON.stringify({refreshToken: refreshToken}),
             });
             if (response && response.status === 200) {
-                const data: any = await response.json();
+                const data: RefreshResponseType = await response.json();
                 if (data && data.tokens && !data.error) {
                     this.setAuthInfo(data.tokens.accessToken,
                         data.tokens.refreshToken)

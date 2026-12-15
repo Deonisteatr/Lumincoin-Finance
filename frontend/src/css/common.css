@@ -295,16 +295,19 @@ body {
 
 /* карточка с плюсом */
 .page-item--add {
-    align-items: center;
-    justify-content: center;
+    padding: 0;
     cursor: pointer;
     font-size: 2rem;
     font-weight: 300;
 }
 
 .page-item--add a {
+    width: 100%;
+    height: 100%;
     color: var(--collor-border);
     text-decoration: none;
+    display: grid;
+    place-items: center;
 }
 
 .page-item--add:hover {

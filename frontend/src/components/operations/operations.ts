@@ -48,17 +48,24 @@ export class Operations {
             });
         });
 
+        // При выборе любой даты активируем «Интервал» и обновляем, если обе даты заполнены
+        const onDateChange: ()=>void = (): void => {
+            document.querySelectorAll('.btn-period').forEach((b: Element) =>
+                b.classList.remove('active'));
+            const intervalBtn = document.querySelector('.btn-period[data-period="interval"]');
+            intervalBtn?.classList.add('active');
+
+            this.currentPeriod = 'interval';
+            const dateFrom: string | undefined =this.dateFromElement?.value;
+            const dateTo: string | undefined = this.dateToElement?.value;
+            if (dateFrom && dateTo) {
+                this.getOperations().then();
+            }
+        };
+
         //  Фильтруем при смене дат в режиме "Интервал"
-        this.dateFromElement?.addEventListener('change', () => {
-            if (this.currentPeriod === 'interval') {
-                this.getOperations().then();
-            }
-        });
-        this.dateToElement?.addEventListener('change', () => {
-            if (this.currentPeriod === 'interval') {
-                this.getOperations().then();
-            }
-        });
+        this.dateFromElement?.addEventListener('change', onDateChange);
+        this.dateToElement?.addEventListener('change', onDateChange);
     }
 
     private initPopup(): void {

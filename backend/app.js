@@ -1,3 +1,6 @@
+const { Buffer } = require('buffer');
+global.SlowBuffer = Buffer;
+
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/auth.routes');

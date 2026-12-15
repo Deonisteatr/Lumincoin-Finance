@@ -3,11 +3,11 @@ import {AuthUtils} from "./auth-utils";
 import {HttpResult} from "../types/httpResult.type";
 
 export class HttpUtils {
-    public static async request<T = any>(
+    public static async request<T = unknown>(
         url: string,
         method: string = 'GET',
         useAuth: boolean = true,
-        body: any = null
+        body: unknown = null
     ): Promise<HttpResult<T>> {
         const result: HttpResult<T> = {
             error: false,
@@ -39,7 +39,7 @@ export class HttpUtils {
         let response: Response | null = null;
         try {
             response = await fetch(config.host + url, params);
-            result.response = await response.json();
+            result.response = await response.json() as T;
         } catch (e) {
             result.error = true;
             return result;
